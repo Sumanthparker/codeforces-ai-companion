@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Codeforces AI Companion",
+  "version": "0.2.0",
+  "description": "Personalized competitive programming companion and pure-Java Perceptron predictor for Codeforces.",
+  "permissions": [
+    "sidePanel",
+    "tabs",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://codeforces.com/*",
+    "https://*.codeforces.com/*",
+    "http://localhost:8081/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Toggle Codeforces AI Companion"
+  },
+  "side_panel": {
+    "default_path": "sidebar.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://codeforces.com/*",
+        "https://*.codeforces.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

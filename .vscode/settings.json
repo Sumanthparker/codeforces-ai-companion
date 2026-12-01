@@ -1,0 +1,9 @@
+{
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "maven.executable.path": "C:\\Users\\rlaxm\\.m2\\wrapper\\dists\\apache-maven-3.9.12\\59fe215c0ad6947fea90184bf7add084544567b927287592651fda3782e0e798\\bin\\mvn.cmd",
+    "maven.executable.preferMavenWrapper": false,
+    "terminal.integrated.env.windows": {
+        "PATH": "C:\\Users\\rlaxm\\.m2\\wrapper\\dists\\apache-maven-3.9.12\\59fe215c0ad6947fea90184bf7add084544567b927287592651fda3782e0e798\\bin;${env:PATH}",
+        "JAVA_HOME": "C:\\Users\\rlaxm\\.vscode\\extensions\\redhat.java-1.58.0-win32-x64\\jre\\25.0.4.1-win32-x86_64"
+    }
+}

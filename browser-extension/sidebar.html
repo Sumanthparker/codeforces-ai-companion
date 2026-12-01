@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codeforces AI Companion</title>
+  <link rel="stylesheet" href="sidebar.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>CF AI Companion</h1>
+      <p class="subtitle">
+        Handle: <input id="handle-input" class="handle-input" value="Sumanth_019" />
+      </p>
+    </div>
+    <div class="header-actions">
+      <button id="sync-btn" class="btn btn-primary btn-sm" title="Sync Codeforces API">Sync</button>
+      <button id="refresh-btn" class="icon-btn" title="Refresh active tab">&#x21bb;</button>
+    </div>
+  </header>
+
+  <div class="status-bar">
+    <span class="badge badge-neutral" id="page-badge">Detecting...</span>
+    <span class="badge badge-muted" id="backend-badge">Checking Backend...</span>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="problem">Problem</button>
+    <button class="tab-btn" data-tab="analytics">Analytics</button>
+    <button class="tab-btn" data-tab="ml">Model &amp; Recs</button>
+  </nav>
+
+  <p id="toast" class="toast hidden"></p>
+
+  <!-- TAB 1: PROBLEM INTELLIGENCE -->
+  <section id="tab-problem" class="tab-panel">
+    <div id="problem-view" class="card hidden">
+      <div class="problem-header">
+        <span class="problem-id" id="problem-id">--</span>
+        <span class="problem-rating" id="problem-rating">Rating: --</span>
+      </div>
+      <h2 id="problem-title">Loading problem...</h2>
+      <p class="meta-row" id="problem-rel-diff">Difficulty: --</p>
+      <p class="meta-row" id="problem-attempts">History: --</p>
+
+      <div class="tags-section">
+        <span class="section-label">Tags &amp; Topic Solve Rate</span>
+        <div id="problem-tags" class="tags-container"></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div id="prediction-box" class="prediction-box">
+        <div class="pred-top">
+          <span class="section-label">Perceptron Prediction</span>
+          <span id="pred-badge" class="badge badge-muted">--</span>
+        </div>
+        <p id="pred-summary" class="pred-summary">Sync and train the Perceptron to see prediction.</p>
+        <p id="pred-disclaimer" class="muted-small"></p>
+        <div id="feature-breakdown" class="feature-list"></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div>
+        <span class="section-label">Insights</span>
+        <ul id="problem-insights" class="insights-list"></ul>
+      </div>
+    </div>
+
+    <div id="cf-other-view" class="card hidden">
+      <h2 id="cf-other-title">Codeforces Page</h2>
+      <p id="cf-other-desc">Open any problem on Codeforces to inspect personalized intelligence and Perceptron predictions.</p>
+    </div>
+
+    <div id="non-cf-view" class="card hidden">
+      <h2>Waiting for Codeforces</h2>
+      <p>Navigate to <strong>codeforces.com</strong> to analyze problems, or use the Analytics / Model tabs anytime.</p>
+    </div>
+  </section>
+
+  <!-- TAB 2: PERSONAL ANALYTICS -->
+  <section id="tab-analytics" class="tab-panel hidden">
+    <div class="card">
+      <div class="section-top">
+        <h2>Personal Analytics</h2>
+        <button id="reload-analytics-btn" class="btn btn-sm">Reload</button>
+      </div>
+      <div id="analytics-content">
+        <p class="muted-small">Click <strong>Sync</strong> at the top to fetch Codeforces data into SQLite.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: PERCEPTRON & RECOMMENDATIONS -->
+  <section id="tab-ml" class="tab-panel hidden">
+    <div class="card">
+      <h2>Pure Java Perceptron</h2>
+      <p class="muted-small">Predicts 7-day problem solve likelihood using chronological features (80/20 time split).</p>
+
+      <div class="train-controls">
+        <label>LR <input id="lr-input" type="number" step="0.01" min="0.001" value="0.05" /></label>
+        <label>Epochs <input id="epochs-input" type="number" min="1" max="500" value="50" /></label>
+        <button id="train-btn" class="btn btn-primary btn-sm">Train Perceptron</button>
+      </div>
+
+      <div id="ml-metrics" class="ml-metrics"></div>
+    </div>
+
+    <div class="card mt-10">
+      <div class="section-top">
+        <h2>Recommended Problems</h2>
+        <button id="load-recs-btn" class="btn btn-sm">Refresh</button>
+      </div>
+      <div id="recs-list">
+        <p class="muted-small">Sync data to generate personalized recommendations.</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="sidebar.js"></script>
+</body>
+</html>
